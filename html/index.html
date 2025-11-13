@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Usuário</title>
+    <link rel="stylesheet" href="/publica/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Painel do Usuário</h1>
+        <p style="text-align:center; color:#333;">Gerencie seus produtos de limpeza</p>
+
+        <!-- MENU PRINCIPAL -->
+        <div class="menu">
+            <button class="btn-info" onclick="mostrarSecao('cadastro')">Cadastro</button>
+            <button class="btn-info" onclick="mostrarSecao('alerta')">Alerta</button>
+            <button class="btn-info" onclick="mostrarSecao('estoque')">Estoque</button>
+        </div>
+
+        <div id="conteudo">
+            <!-- SEÇÃO CADASTRO -->
+            <div id="cadastro" class="secao ativa">
+                <h2>Cadastro de Produtos de Limpeza</h2>
+                <form>
+                    <div class="mb-3">
+                        <label for="nomeProduto" class="form-label">Nome do Produto</label>
+                        <input type="text" id="nomeProduto" class="form-control" placeholder="Ex: Detergente neutro">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="marca" class="form-label">Marca</label>
+                        <input type="text" id="marca" class="form-control" placeholder="Ex: Ypê">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="quantidade" class="form-label">Quantidade em Estoque</label>
+                        <input type="number" id="quantidade" class="form-control" placeholder="Ex: 10">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="validade" class="form-label">Data de Validade</label>
+                        <input type="date" id="validade" class="form-control">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="categoria" class="form-label">Categoria</label>
+                        <select id="categoria" class="form-control">
+                            <option>Desinfetante</option>
+                            <option>Detergente</option>
+                            <option>Sabão</option>
+                            <option>Amaciante</option>
+                            <option>Água Sanitária</option>
+                            <option>Outros</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="w-100 btn-info">Cadastrar Produto</button>
+                </form>
+            </div>
+
+            <!-- SEÇÃO ALERTAS -->
+            <div id="alerta" class="secao">
+                <h2>Alertas</h2>
+                <p>Sem alertas no momento 🎉</p>
+            </div>
+
+            <!-- SEÇÃO ESTOQUE -->
+            <div id="estoque" class="secao">
+                <h2>Estoque Atual</h2>
+                <table style="width:100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background-color:#dfe6f1;">
+                            <th style="padding:8px; text-align:left;">Produto</th>
+                            <th style="padding:8px; text-align:left;">Marca</th>
+                            <th style="padding:8px; text-align:left;">Quantidade</th>
+                            <th style="padding:8px; text-align:left;">Validade</th>
+                            <th style="padding:8px; text-align:left;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding:8px;">Detergente neutro</td>
+                            <td style="padding:8px;">Ypê</td>
+                            <td style="padding:8px;">10</td>
+                            <td style="padding:8px;">2025-12-01</td>
+                            <td style="padding:8px;">Disponível</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:8px;">Água sanitária</td>
+                            <td style="padding:8px;">Qboa</td>
+                            <td style="padding:8px;">2</td>
+                            <td style="padding:8px;">2025-02-10</td>
+                            <td style="padding:8px; color:red;">Estoque baixo</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="text-align:center; margin-top:20px;">
+            <a href="/logout" style="color:#000; text-decoration:none;">Sair</a>
+        </div>
+    </div>
